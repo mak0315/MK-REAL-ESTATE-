@@ -13,10 +13,8 @@
   "pricePerMarla": 2,
   "bedrooms": 0,
   "bathrooms": 0,
-  "coverImage": "/images/properties/whatsapp-image-2026-11-23-at-7.23.47-pm.jpeg",
-  "photographs": [
-    "/images/properties/whatsapp-image-2026-11-23-at-7.23.46-pm.jpeg"
-  ],
+  "coverImage": "/images/properties/whatsapp-image-2026-11-23-at-7.23.46-pm.jpeg",
+  "photographs": [],
   "featured": false,
   "status": "active",
   "dateAdded": "2026-11-28"
