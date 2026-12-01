@@ -30,6 +30,16 @@
   }
   el.setAttribute('aria-hidden', 'false');
 
+  /* Paint the solid brand color + logo first (identical to the OS launch
+     screen), then fade in the slideshow so there is no second visible loading. */
+  if (window.requestAnimationFrame) {
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { el.classList.add('reveal'); });
+    });
+  } else {
+    el.classList.add('reveal');
+  }
+
   var start = Date.now();
   var done = false;
   var firstReady = false;
