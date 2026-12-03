@@ -387,9 +387,116 @@
     return window.kRenderAll ? window.kRenderAll() : window.kCategory('homes');
   };
 
-  /* ── BOOT ───────────────────────────────────────────────────────── */
+  /* ── RENDER LISTINGS (horizontal carousel) ───────────────────────────────────────── */
+  window.renderListings = function(properties) {
+    var grid = document.getElementById('lgrid');
+    var empty = document.getElementById('le');
+    if (!grid) return;
 
-  window.addEventListener('DOMContentLoaded', function() {
+    // Filter to only published properties with images
+    var valid = [];
+    for (var i = 0; i < (properties || []).length; i++) {
+      var p = properties[i];
+      if (!p) continue;
+      if (!p.title) continue;
+      if (!p.image || p.image.length === 0) continue;
+      valid.push(p);
+    }
+
+    // Build carousel HTML
+    if (valid.length === 0) {
+      // Show empty state
+      if (empty) {
+        empty.style.display = 'block';
+        grid.style.display = 'none';
+      }
+      return [];
+    }
+
+    // Cache empty state
+    kRememberEmpty();
+
+    var html = '';
+    var seen = {};
+    for (var i = 0; i < valid.length; i++) {
+      var p = valid[i];
+      var key = (p.slug || p.id || '').toLowerCase();
+      if (key && seen[key]) continue;
+      if (key) seen[key] = true;
+
+      var price = p.price || 0;
+      var baths = p.baths || 1;
+      var beds = p.beds || '1';
+      var area = p.area || (p.city || '').replace(' ', '');
+      var type = p.type || 'Home';
+      var rating = p.rating || 0;
+      var reviews = p.reviews || 0;
+      var favClass = (p.saved === true || '') ? 'saved' : '';
+      var img = p.gallery && p.gallery.length > 0 ? p.gallery[0] : (p.image || '');
+
+      html +=
+        '<div class="lcard" style="flex-basis:clamp(280px,45vw,350px);scroll-snap-align:start;">' +
+        '  <div class="limg" style="height:clamp(180px,30vw,260px);background:#fafafa;border-radius:16px 16px 0 0;overflow:hidden;">' +
+        '    <img src="' + img + '" style="width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)" alt="' + (p.title || '') + '" onerror="this.style.display=\'none\';this.parent.parent.querySelector(\'.lcard .lfav\').style.display=\'none\'">' +
+        '    <div class="limg-ph" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.8);color:var(--k-muted);font-size:.5rem;">' +
+        '      <svg class="kico" aria-hidden="true" style="width:20px;height:20px"><use href="#ki-heart"></use></svg>' +
+        '    </div>' +
+        '    <button class="lfav ' + favClass + '" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:9999px;background:rgba(255,255,255,.9);border:1px solid rgba(41,45,42,.06);color:var(--k-ink);box-shadow:0 2px 8px rgba(41,45,42,.12);transition:background .2s,color .2s,transform .2s;"><svg class="kico" aria-hidden="true" style="width:18px;height:18px"><use href="#ki-heart"></use></svg></button>' +
+        '  </div>' +
+        '  <div class="ldet" style="padding:12px 12px 10px;">' +
+        '    <div class="ltop" style="margin-bottom:6px;">' +
+        '      <div class="lname" style="font-size:1rem;font-weight:600;color:var(--k-ink);margin-bottom:3px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;display:-webkit-box;">' + (p.title || '') + '</div>' +
+        '      <div class="lloc" style="font-size:.68rem;color:var(--k-muted);line-height:1.4;">' + (area || 'Islamabad') + '</div>' +
+        '    </div>' +
+        '    <div class="ltype" style="font-size:.5rem;letter-spacing:.1em;color:var(--k-muted);text-transform:uppercase;margin-bottom:4px;">' + type + '</div>' +
+        '    <div class="lprice" style="font-size:.7rem;color:var(--k-primary);font-weight:700;">PKR ' + price + '/night</div>' +
+        '  </div>' +
+        '</div>';
+    }
+
+    // Show grid and set innerHTML
+    if (grid) {
+      grid.style.display = '';
+      grid.innerHTML = html;
+      // Add scroll handlers for arrow buttons
+      setupPropertyScroll(grid);
+    }
+    if (empty) empty.style.display = 'none';
+
+    return valid;
+  };
+
+  /* ── SETUP HORIZONTAL SCROLL ARROWS ──────────────────────────────────────────── */
+  function setupPropertyScroll(grid) {
+    if (!grid) return;
+
+    // Create prev/next arrows if they don't exist
+    if (!document.getElementById('prop-prev') && !document.getElementById('prop-next')) {
+      var prev = document.createElement('button');
+      prev.id = 'prop-prev';
+      prev.className = 'larrow left';
+      prev.innerHTML = '<svg class="kico" aria-hidden="true"><use href="#ki-arrow-left"></use></svg>';
+      prev.style.cssText = 'position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;border-radius:9999px;background:#fff;border:1px solid var(--k-line);color:var(--k-primary);font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s;';
+      prev.onclick = function() { grid.scrollBy({ left: -320, behavior: 'smooth' }); };
+      grid.parentNode.appendChild(prev);
+
+      var next = document.createElement('button');
+      next.id = 'prop-next';
+      next.className = 'larrow right';
+      next.innerHTML = '<svg class="kico" aria-hidden="true"><use href="#ki-arrow-right"></use></svg>';
+      next.style.cssText = 'position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;border-radius:9999px;background:#fff;border:1px solid var(--k-line);color:var(--k-primary);font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s;';
+      next.onclick = function() { grid.scrollBy({ left: 320, behavior: 'smooth' }); };
+      grid.parentNode.appendChild(next);
+    }
+
+    // Add scroll snap styling to cards
+    var cards = grid.querySelectorAll('.lcard');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].style.scrollSnapType = 'x mandatory';
+      cards[i].style.flex = '0 0 auto';
+      cards[i].style.marginRight = 'clamp(12px,2vw,16px)';
+    }
+  };
     var hIn = document.getElementById('hIn');
     var hOut = document.getElementById('hOut');
     if (hIn) hIn.addEventListener('change', updateNightsDisplay);
