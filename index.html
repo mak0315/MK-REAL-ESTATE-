@@ -46,9 +46,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kordaa.com"},{"@type":"ListItem","position":2,"name":"Islamabad Short Stays","item":"https://www.kordaa.com/#listings"},{"@type":"ListItem","position":3,"name":"F-7 Islamabad","item":"https://www.kordaa.com/area/f-7-islamabad"},{"@type":"ListItem","position":4,"name":"F-11 Islamabad","item":"https://www.kordaa.com/area/f-11-islamabad"},{"@type":"ListItem","position":5,"name":"G-11 Islamabad","item":"https://www.kordaa.com/area/g-11-islamabad"},{"@type":"ListItem","position":6,"name":"DHA Islamabad","item":"https://www.kordaa.com/area/dha-islamabad"},{"@type":"ListItem","position":7,"name":"Bahria Town","item":"https://www.kordaa.com/area/bahria-town-islamabad"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/redesign.css">
 
 <!-- Preload splash slideshow images (small JPEGs for fast launch screen) -->
 <link rel="preload" as="image" href="assets/images/splash/splash-1.jpg" fetchpriority="high">
@@ -87,6 +88,7 @@
       <img src="assets/images/kor-da-logo.jpg" alt="Kor Da" width="38" height="38" style="border-radius:10px;object-fit:cover">
     </div>
     <span class="nname">Kor Da</span>
+    <span class="ntag" aria-hidden="true">آپ کا گھر — ہر جگہ</span>
   </a>
   <div class="nlinks" role="menubar">
     <a href="#listings" class="nl">Explore</a>
@@ -193,42 +195,56 @@
 
 
 <!-- HERO -->
-<section id="hero" aria-label="Kor Da Islamabad verified home rental">
-  <div class="hss" aria-hidden="true">
-    <div class="hs hs0 on" style="background-image:url('assets/images/hero-new-3.png')"></div>
-    <div class="hs hs1" style="background-image:url('assets/images/hero-new-2.png')"></div>
-    <div class="hs hs2" style="background-image:url('assets/images/hero-new-4.png')"></div>
-    <div class="hs hs3" style="background-image:url('assets/images/hero-new-5.png')"></div>
-    <div class="hs hs4" style="background-image:url('assets/images/hero-new-1.png')"></div>
-  </div>
-  <div class="hov" aria-hidden="true"></div>
-  <div class="hcon">
-    <div class="hleft">
-      <h1 class="t-h1 htitle au">
-        <span class="l1">Short Stays in</span>
-        <span class="l2">Pakistan</span>
-        <span class="l3">You Can Trust</span>
-      </h1>
-      <p class="hsub au al1">CNIC-verified hosts &middot; Pay in PKR &middot; EasyPaisa &amp; JazzCash secure payments. All over Pakistan Islamabad,karachi,Lahore,peshawer,quetta and beyond.</p>
-      <div class="hbtns au al2">
-        <a href="#listings" class="btn btn-w btn-lg">&#128269; Browse Stays</a>
-        <a href="#host-form" class="btn btn-ghost btn-lg">&#127968; List Free</a>
-      </div>
-      <div class="htrust au al3">
-        <div class="hti"><div class="hticon">&#128219;</div><span>CNIC Verified</span></div>
-        <div class="hti"><div class="hticon">&#128274;</div><span>Secure Payments</span></div>
-        <div class="hti"><div class="hticon">&#128241;</div><span>EasyPaisa</span></div>
-        <div class="hti"><div class="hticon">&#128172;</div><span>WhatsApp</span></div>
-      </div>
-      <p class="hurdu au al3" dir="rtl">&#x622;&#x67E;&#x020;&#x6A9;&#x627;&#x020;&#x6AF;&#x6BE;&#x631;&#x020;&#x2014;&#x020;&#x6C1;&#x631;&#x020;&#x62C;&#x6AF;&#x6BE;</p>
+<section id="hero" class="khero" aria-label="Kor Da verified stay search">
+  <h1 class="k-sr-only">Short Stays in Pakistan You Can Trust</h1>
+  <div class="wrap">
+    <div class="kpill" id="kPill" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-controls="kSearch" aria-label="Open stay search">
+      <span class="kmob-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.7-3.7"></path></svg></span>
+      <span class="kseg" data-ksec="where">
+        <span class="klbl">Where</span>
+        <span class="kval" id="kPillWhere">Where do you want to stay?</span>
+      </span>
+      <span class="kdiv" aria-hidden="true"></span>
+      <span class="kseg" data-ksec="when">
+        <span class="klbl">When</span>
+        <span class="kval" id="kPillWhen">Add dates</span>
+      </span>
+      <span class="kdiv" aria-hidden="true"></span>
+      <span class="kseg" data-ksec="who">
+        <span class="klbl">Who</span>
+        <span class="kval" id="kPillWho">Add guests</span>
+      </span>
+      <span class="kmob">
+        <span class="kmob-t" id="kPillMobT">Where to?</span>
+        <span class="kmob-s" id="kPillMobS">Add dates &middot; Add guests</span>
+      </span>
+      <span class="kgo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.7-3.7"></path></svg></span>
     </div>
-    <div class="hscard au al2">
+  </div>
+</section>
+
+<!-- QUICK SEARCH DIALOG -->
+<div class="kmodal" id="kSearch" hidden>
+  <div class="kmodal-ovl" data-kclose></div>
+  <div class="kmodal-box" role="dialog" aria-modal="true" aria-labelledby="kSearchTitle">
+    <div class="kmodal-hd">
+      <div class="kmodal-tt">
+        <span class="kmodal-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.7-3.7"></path></svg></span>
+        <h2 id="kSearchTitle">Search verified stays</h2>
+        <span class="kmodal-badge">Islamabad</span>
+      </div>
+      <button class="kmodal-x" type="button" data-kclose aria-label="Close search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div class="kmodal-body">
+      <div class="hscard kform" id="kForm">
       <div class="hsc-title">Find your stay in Islamabad</div>
+        <div class="kf-sec" id="kSecWhere"><span class="kf-n">1</span> Where</div>
       <div class="hsc-field">
         <div class="hsc-lbl">Area / Sector</div>
         <select class="hsc-inp" id="hCity" aria-label="Select area">
 <option value="">All Islamabad areas...</option><optgroup label="Islamabad — F Sectors (Elite)"><option value="F-5">F-5, Islamabad</option><option value="F-6">F-6, Islamabad</option><option value="F-7">F-7, Islamabad</option><option value="F-8">F-8, Islamabad</option><option value="F-10">F-10, Islamabad</option><option value="F-11">F-11, Islamabad</option></optgroup><optgroup label="Islamabad — G Sectors"><option value="G-6">G-6, Islamabad</option><option value="G-7">G-7, Islamabad</option><option value="G-8">G-8, Islamabad</option><option value="G-9">G-9, Islamabad</option><option value="G-10">G-10, Islamabad</option><option value="G-11">G-11, Islamabad</option><option value="G-13">G-13, Islamabad</option><option value="G-14">G-14, Islamabad</option><option value="G-15">G-15, Islamabad</option></optgroup><optgroup label="Islamabad — Gated Communities"><option value="DHA Phase 1">DHA Phase 1</option><option value="DHA Phase 2">DHA Phase 2</option><option value="DHA Phase 3">DHA Phase 3</option><option value="DHA Valley">DHA Valley</option><option value="Bahria Town Phase 1">Bahria Town Phase 1</option><option value="Bahria Town Phase 2">Bahria Town Phase 2</option><option value="Bahria Town Phase 4">Bahria Town Phase 4</option><option value="Bahria Town Phase 7">Bahria Town Phase 7</option><option value="Bahria Enclave">Bahria Enclave</option></optgroup><optgroup label="Islamabad — Other Areas"><option value="E-7">E-7</option><option value="E-11">E-11</option><option value="I-8">I-8</option><option value="I-10">I-10</option><option value="H-8">H-8</option><option value="H-9">H-9</option><option value="H-10">H-10</option><option value="H-13">H-13</option><option value="Blue Area">Blue Area</option><option value="Diplomatic Enclave">Diplomatic Enclave</option><option value="Bani Gala">Bani Gala</option><option value="Gulberg Greens">Gulberg Greens</option><option value="Park Enclave">Park Enclave</option><option value="Top City-1">Top City-1</option><option value="B-17">B-17</option><option value="Naval Anchorage">Naval Anchorage</option></optgroup><optgroup label="Rawalpindi"><option value="Saddar Rawalpindi">Saddar Rawalpindi</option><option value="Chaklala">Chaklala</option><option value="Westridge">Westridge</option><option value="Satellite Town">Satellite Town</option><option value="DHA Rawalpindi">DHA Rawalpindi</option><option value="Bahria Town Rawalpindi">Bahria Town Rawalpindi</option><option value="Askari-14">Askari-14</option></optgroup><optgroup label="KPK"><option value="Peshawar">Peshawar</option><option value="Abbottabad">Abbottabad</option><option value="Havelian">Havelian</option><option value="Mansehra">Mansehra</option><option value="Naran">Naran</option><option value="Kaghan">Kaghan</option><option value="Kalam">Kalam</option><option value="Swat">Swat</option><option value="Chitral">Chitral</option><option value="Ayubia">Ayubia</option></optgroup><optgroup label="Gilgit-Baltistan"><option value="Gilgit">Gilgit</option><option value="Skardu">Skardu</option><option value="Hunza (Karimabad)">Hunza (Karimabad)</option><option value="Nagar">Nagar</option><option value="Gojal">Gojal</option></optgroup><optgroup label="Punjab"><option value="Lahore">Lahore</option><option value="Murree">Murree</option><option value="Taxila">Taxila</option><option value="Jhelum">Jhelum</option><option value="Faisalabad">Faisalabad</option><option value="Multan">Multan</option></optgroup><optgroup label="Sindh"><option value="Karachi">Karachi</option><option value="Hyderabad">Hyderabad</option></optgroup><optgroup label="Balochistan"><option value="Quetta">Quetta</option><option value="Gwadar">Gwadar</option></optgroup><optgroup label="AJK"><option value="Muzaffarabad">Muzaffarabad</option><option value="Neelum Valley">Neelum Valley</option><option value="Rawalakot">Rawalakot</option></optgroup>        </select>
       </div>
+        <div class="kf-sec" id="kSecWhen"><span class="kf-n">2</span> When</div>
       <div class="hsc-dates">
         <div class="hsc-field">
           <div class="hsc-lbl">Check in</div>
@@ -240,6 +256,7 @@
         </div>
       </div>
       <div id="hNights" style="display:none;text-align:center;padding:6px 0;font-size:.82rem;font-weight:700;color:var(--t1)"></div>
+        <div class="kf-sec" id="kSecWho"><span class="kf-n">3</span> Who &amp; budget</div>
       <div class="hsc-field">
         <div class="hsc-lbl">Guests</div>
         <select class="hsc-inp" id="hGuests" aria-label="Guests">
@@ -275,20 +292,21 @@
         <div class="hsc-lbl">Special Requirements</div>
         <input type="text" class="hsc-inp" id="hSpecial" placeholder="e.g. family trip, parking, near hospital, late check-in" aria-label="Special requirements">
       </div>
-      <button class="hsc-btn" onclick="doSearch()" aria-label="Search">&#128269; Search Stays</button>
-      <div class="hsc-div">or</div>
+<div class="hsc-div">or</div>
       <a href="https://wa.me/923155881733?text=Hi+Kor+Da%2C+I+need+a+short+stay+in+Islamabad" target="_blank" rel="noopener" class="hsc-wa">&#128172; WhatsApp to Find a Stay</a>
       <div class="hsc-pay">&#128241; EasyPaisa &middot; JazzCash &middot; Card &middot; Bank Transfer</div>
+      </div>
+    </div>
+    <div class="kmodal-ft">
+      <button class="kmodal-clear" type="button" id="kClear">Clear all</button>
+      <button class="kmodal-go" type="button" id="kSubmit" onclick="doSearch()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.7-3.7"></path></svg>
+        <span>Search stays</span>
+      </button>
     </div>
   </div>
-  <div class="hdots" aria-label="Slide indicators">
-    <button class="hd on" onclick="hsg(0)" aria-label="Slide 1"></button>
-    <button class="hd" onclick="hsg(1)" aria-label="Slide 2"></button>
-    <button class="hd" onclick="hsg(2)" aria-label="Slide 3"></button>
-    <button class="hd" onclick="hsg(3)" aria-label="Slide 4"></button>
-    <button class="hd" onclick="hsg(4)" aria-label="Slide 5"></button>
-  </div>
-</section>
+</div>
+
 
 <!-- AREA STRIP -->
 <div class="astrip" aria-label="Browse by Islamabad area">
@@ -320,11 +338,7 @@
 <!-- LISTINGS -->
 <section id="listings" class="sec bg-s" aria-label="Browse verified stays">
   <div class="wrap">
-    <div class="sh">
-      <div class="sh-eye"><div class="sh-rule"></div><span class="lbl sh-lbl">Browse Stays</span></div>
-      <h2 class="t-h2">Verified Stays in Pakistan</h2>
-      <p class="lg-t">Every host CNIC-verified. Every payment protected. All prices in PKR &#8212; EasyPaisa &amp; JazzCash accepted.</p>
-    </div>
+    <h2 class="k-sr-only">Verified Stays in Pakistan</h2>
     <div class="fbar" role="group" aria-label="Filter stays">
       <button class="fp on" data-cat="all" onclick="fCat(this)" aria-pressed="true"><span class="e">&#127968;</span> All Stays</button>
       <button class="fp" data-cat="medical" onclick="fCat(this)" aria-pressed="false"><span class="e">&#127973;</span> Near Hospital</button>
@@ -401,6 +415,18 @@
       <div class="tc rv d3"><div class="tc-icon">&#9878;&#65039;</div><div class="tc-t">24-Hour Disputes</div><p class="tc-d">Something wrong? Dispute within 24 hours of check-in via WhatsApp. We respond same day and review the issue fairly under our Refund Policy.</p></div>
       <div class="tc rv d4"><div class="tc-icon">&#11088;</div><div class="tc-t">Verified Reviews Only</div><p class="tc-d">Only guests who completed paid bookings can leave reviews. Dual-blind: neither party can pressure the other&#39;s rating.</p></div>
       <div class="tc rv d5"><div class="tc-icon">&#128176;</div><div class="tc-t">Lowest Commission</div><p class="tc-d">We only charge a small commission on completed bookings &#8212; hosts keep the majority. Zero upfront cost to list.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST CTA -->
+<section class="kcta-wrap" aria-label="Partner with Kor Da">
+  <div class="wrap">
+    <div class="kcta">
+      <span class="kcta-eye">Partner with korda</span>
+      <h2 class="kcta-title">List your home.<br>Keep more of every booking.</h2>
+      <p class="kcta-sub">Vetted local guests, transparent host terms and protection standards built for Pakistan.</p>
+      <a href="#host-form" class="btn btn-g kcta-btn">List your property <span aria-hidden="true">&#8594;</span></a>
     </div>
   </div>
 </section>
@@ -793,5 +819,6 @@
 <script src="assets/js/whatsapp.js"></script>
 <script src="assets/js/install.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/quick-search.js"></script>
 </body>
 </html>

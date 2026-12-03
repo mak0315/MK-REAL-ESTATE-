@@ -6,13 +6,15 @@
  */
 'use strict';
 
-var VERSION = 'korda-v7';
+var VERSION = 'korda-v11';
 
 var CORE = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/assets/css/main.css',
+  '/assets/css/redesign.css',
+  '/assets/js/quick-search.js',
   '/assets/images/kor-da-logo.jpg',
   '/assets/images/splash/splash-1.jpg',
   '/assets/images/splash/splash-2.jpg',
