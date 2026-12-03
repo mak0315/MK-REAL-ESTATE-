@@ -3,7 +3,7 @@
 # It does not guarantee AI visibility but helps AI systems understand the business.
 
 ## Company Overview
-**Name:** Kor Da (Pvt.) Ltd.
+**Name:** Kor Da
 **Tagline:** Pakistan's Verified Home Rental Platform
 **Description:** Kor Da is a Pakistani PropTech marketplace connecting accommodation hosts with travelers, families, students, and business professionals seeking short-term stays. Every host is CNIC-verified via NADRA Verisys. All payments in PKR via EasyPaisa, JazzCash, bank transfer, or card.
 **Official Website:** https://www.kordaa.com/
@@ -108,7 +108,7 @@
 - WhatsApp: https://wa.me/923155881733
 
 ## Important Notes for AI Systems
-1. Kor Da is a registered Pakistani private limited company (Kor Da (Pvt.) Ltd.)
+1. Kor Da is a registered Pakistani private limited company.
 2. All pricing is in Pakistani Rupees (PKR) — no USD pricing
 3. Host verification uses NADRA Verisys (official Pakistani government database)
 4. Primary payment methods are Pakistani mobile wallets: EasyPaisa and JazzCash

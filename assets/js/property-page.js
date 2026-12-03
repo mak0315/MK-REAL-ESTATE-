@@ -253,7 +253,7 @@
         availability: 'https://schema.org/InStock',
         seller: {
           '@type': 'Organization',
-          name: 'Kor Da (Pvt.) Ltd.',
+          name: 'Kor Da',
           url: base,
           telephone: '+92-315-5881733',
           email: 'kordapakistan@gmail.com',
