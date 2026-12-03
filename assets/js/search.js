@@ -394,6 +394,31 @@
     var hOut = document.getElementById('hOut');
     if (hIn) hIn.addEventListener('change', updateNightsDisplay);
     if (hOut) hOut.addEventListener('change', updateNightsDisplay);
+
+    /* ── STICKY SEARCH ON SCROLL ──────────────────────────────────── */
+    var kPill = document.querySelector('.kpill');
+    var kPillCompact = null;
+    if (kPill) {
+      var lastScroll = 0;
+      window.addEventListener('scroll', function() {
+        var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        if (currentScroll > 100 && currentScroll > lastScroll) {
+          // Scrolling down - add sticky class
+          kPill.classList.add('kpill-sticky');
+        } else if (currentScroll < 100) {
+          // At top - remove sticky class
+          kPill.classList.remove('kpill-sticky');
+        }
+        lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+      });
+      // Click compact bar to reopen full search
+      kPill.addEventListener('click', function(e) {
+        if (kPill.classList.contains('kpill-sticky')) {
+          kPill.classList.remove('kpill-sticky');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
   });
 
 })();
