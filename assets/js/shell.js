@@ -198,7 +198,7 @@
           '</nav>' +
           '<p class="kd-f-contact">WhatsApp ' + wa + ' &middot; EasyPaisa 03495620844 &middot; ' + em + '</p>' +
           '<div class="kd-f-bot">' +
-            '<span>&copy; 2025&ndash;2026 Kor Da (Pvt.) Ltd. &middot; Havelian, KPK, Pakistan</span>' +
+            '<span>&copy; 2025&ndash;2026 Kor Da &middot; Havelian, KPK, Pakistan</span>' +
           '</div>' +
         '</div>' +
       '</footer>';
