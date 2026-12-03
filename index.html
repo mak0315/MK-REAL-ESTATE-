@@ -115,22 +115,29 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- NAVBAR -->
+<!-- DESKTOP NAVIGATION -->
 <nav id="nav" role="navigation" aria-label="Main navigation">
   <a href="#hero" class="nlogo" aria-label="Kor Da Home">
     <div class="nmark">
       <img src="assets/images/kor-da-logo.jpg" alt="Kor Da" width="38" height="38" style="border-radius:10px;object-fit:cover">
     </div>
     <span class="nname">Kor Da</span>
-    <span class="ntag" aria-hidden="true">آپ کا گھر — ہر جگہ</span>
   </a>
-  <div class="nlinks" role="menubar">
-    <a href="#listings" class="nl">Explore</a>
-    <a href="#how" class="nl">How it Works</a>
-    <a href="#categories" class="nl">Stay Types</a>
-    <a href="#about" class="nl">About</a>
-    <a href="#faq" class="nl">FAQ</a>
-    <a href="#contact" class="nl">Contact</a>
+  <div class="ncat" role="menubar">
+    <a href="#listings" class="ncat-b on" data-category="homes" aria-pressed="true">
+      <svg class="kico" aria-hidden="true"><use href="#ki-home"></use></svg>
+      <span>Homes</span>
+    </a>
+    <a href="#listings" class="ncat-b" data-category="venues" aria-pressed="false">
+      <svg class="kico" aria-hidden="true"><use href="#ki-building"></use></svg>
+      <span>Venues</span>
+      <span class="ncat-soon">Coming soon</span>
+    </a>
+    <a href="#host-form" class="ncat-b" data-category="services" aria-pressed="false">
+      <svg class="kico" aria-hidden="true"><use href="#ki-concierge"></use></svg>
+      <span>Services</span>
+      <span class="ncat-soon">Coming soon</span>
+    </a>
   </div>
   <div class="nacts">
     <a href="https://www.instagram.com/korda.pk?igsh=YTBkcDF4djMyMGJu" target="_blank" rel="noopener" class="nsoc" aria-label="Instagram"><svg class="kico" aria-hidden="true"><use href="#ki-instagram"></use></svg></a>
@@ -138,11 +145,6 @@
     <a href="https://wa.me/923155881733" target="_blank" rel="noopener" class="nsoc" aria-label="WhatsApp"><svg class="kico" aria-hidden="true"><use href="#ki-message"></use></svg></a>
     <a href="#host-form" class="nhost">List Property</a>
   </div>
-
-
-  <button class="nhbg" id="nhbg" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
 <div class="novl" id="novl" aria-hidden="true"></div>
@@ -168,17 +170,17 @@
 
 <!-- MOBILE BOTTOM NAV -->
 <nav class="mnav" id="mnav" aria-label="Mobile navigation">
-  <a href="#listings" class="mnav-i on" data-sec="listings" aria-label="Explore">
-    <span class="mnav-ic" aria-hidden="true"><svg class="kico"><use href="#ki-compass"></use></svg></span>
-    <span class="mnav-lb">Explore</span>
-  </a>
-  <a href="#host-form" class="mnav-i" data-sec="host-form" aria-label="Host">
+  <a href="#listings" class="mnav-i on" data-sec="listings" aria-label="Homes">
     <span class="mnav-ic" aria-hidden="true"><svg class="kico"><use href="#ki-home"></use></svg></span>
-    <span class="mnav-lb">Host</span>
+    <span class="mnav-lb">Homes</span>
   </a>
-  <a href="#about" class="mnav-i" data-sec="about" aria-label="About">
-    <span class="mnav-ic" aria-hidden="true"><svg class="kico"><use href="#ki-info"></use></svg></span>
-    <span class="mnav-lb">About</span>
+  <a href="#listings" class="mnav-i" data-sec="venues" aria-label="Venues">
+    <span class="mnav-ic" aria-hidden="true"><svg class="kico"><use href="#ki-building"></use></svg></span>
+    <span class="mnav-lb">Venues</span>
+  </a>
+  <a href="#host-form" class="mnav-i" data-sec="services" aria-label="Services">
+    <span class="mnav-ic" aria-hidden="true"><svg class="kico"><use href="#ki-concierge"></use></svg></span>
+    <span class="mnav-lb">Services</span>
   </a>
   <button type="button" class="mnav-i" id="mnavProfileBtn" aria-label="Profile" aria-haspopup="dialog" aria-controls="msheet" aria-expanded="false">
     <span class="mnav-ic" aria-hidden="true"><svg class="kico"><use href="#ki-user"></use></svg></span>
@@ -434,15 +436,12 @@
     <div class="sh ctr">
       <div class="sh-eye"><div class="sh-rule"></div><span class="lbl sh-lbl">Stay Types</span></div>
       <h2 class="t-h2">Find the right kind of stay</h2>
-      <p class="lg-t">Filter by who you&#39;re travelling with, the type of home, or the part of Islamabad you need.</p>
+      <p class="lg-t">Filter by category: Homes, Venues, or Services.</p>
     </div>
     <div class="cgrid">
-      <div class="cc rv" onclick="kFilterCategory('family')"><span class="cc-e"><svg class="kico"><use href="#ki-users"></use></svg></span><div class="cc-t">Family Stays</div><p class="cc-d">Spacious, private homes for families visiting relatives or travelling together.</p><span class="cc-c">Islamabad</span></div>
-      <div class="cc rv d1" onclick="kFilterType('Guest House')"><span class="cc-e"><svg class="kico"><use href="#ki-home"></use></svg></span><div class="cc-t">Guest Houses</div><p class="cc-d">Serviced rooms and small guest houses with daily housekeeping and parking.</p><span class="cc-c">Islamabad</span></div>
-      <div class="cc rv d2" onclick="kFilterType('Apartment')"><span class="cc-e"><svg class="kico"><use href="#ki-building"></use></svg></span><div class="cc-t">Apartments</div><p class="cc-d">Furnished studios and full apartments with kitchens for longer stays.</p><span class="cc-c">Islamabad</span></div>
-      <div class="cc rv d3" onclick="kFilterArea('E-11')"><span class="cc-e"><svg class="kico"><use href="#ki-compass"></use></svg></span><div class="cc-t">Near NUST</div><p class="cc-d">Stay close to NUST in E-11 and H-13 during admissions and exam season.</p><span class="cc-c">E-11 &middot; H-13</span></div>
-      <div class="cc rv d4" onclick="kFilterArea('TopCity')"><span class="cc-e"><svg class="kico"><use href="#ki-map-pin"></use></svg></span><div class="cc-t">TopCity-1</div><p class="cc-d">Modern apartments near the airport and Islamabad Expressway.</p><span class="cc-c">TopCity-1</span></div>
-      <div class="cc rv d5" onclick="kFilterCategory('business')"><span class="cc-e"><svg class="kico"><use href="#ki-wallet"></use></svg></span><div class="cc-t">Business Travel</div><p class="cc-d">Quiet, connected stays for work trips and short corporate visits.</p><span class="cc-c">Islamabad</span></div>
+      <div class="cc rv" onclick="kFilterCategory('homes')"><span class="cc-e"><svg class="kico"><use href="#ki-home"></use></svg></span><div class="cc-t">Homes</div><p class="cc-d">Verified short-stay apartments and guest houses in Islamabad.</p><span class="cc-c">Islamabad</span></div>
+      <div class="cc rv d1" onclick="kCategory('venues')"><span class="cc-e"><svg class="kico"><use href="#ki-building"></use></svg></span><div class="cc-t">Venues</div><p class="cc-d">Event spaces and meeting venues (coming soon).</p><span class="cc-c">Islamabad</span></div>
+      <div class="cc rv d2" onclick="kCategory('services')"><span class="cc-e"><svg class="kico"><use href="#ki-concierge"></use></svg></span><div class="cc-t">Services</div><p class="cc-d">Hospitality services preparation (coming soon).</p><span class="cc-c">Islamabad</span></div>
     </div>
   </div>
 </section>

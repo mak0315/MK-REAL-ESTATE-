@@ -387,11 +387,22 @@ body{background:var(--k-surface);color:var(--k-ink)}
 /* ---------- LISTINGS ---------- */
 
 .lgrid{
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
   gap:clamp(16px,2vw,24px);
-  align-items:stretch;
+  padding-bottom:clamp(16px,2vw,24px);
+  scrollbar-width:none;
+  -ms-overflow-style:none;
 }
+.lgrid::-webkit-scrollbar{display:none}
 .lcard{
+  flex:0 0 auto;
+  width:100%;
+  max-width:350px;
+  margin-right:clamp(12px,2vw,16px);
+  scroll-snap-align:start;
   display:flex;
   flex-direction:column;
   overflow:hidden;
@@ -401,6 +412,7 @@ body{background:var(--k-surface);color:var(--k-ink)}
   box-shadow:var(--xs);
   transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease);
 }
+.lcard:nth-child(4n){margin-right:0}
 .lcard:hover{
   transform:translateY(-5px);
   border-color:var(--k-outline);
@@ -494,16 +506,34 @@ body{background:var(--k-surface);color:var(--k-ink)}
   font-weight:700;
   letter-spacing:-.01em;
 }
-.lcard .btn-p{
-  background:var(--k-primary);
+
+/* --- HORIZONTAL SCROLL ARROWS --- */
+.larrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:10;
+  width:44px;height:44px;
   border-radius:9999px;
-  padding:8px 13px;
-  font-size:.71rem;
-  font-weight:600;
-  box-shadow:none;
-  border:1px solid var(--k-primary);
+  background:var(--k-white);
+  border:1px solid var(--k-line);
+  color:var(--k-primary);
+  font-size:1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+  margin-top:-22px;
 }
-.lcard .btn-p:hover{background:var(--k-primary-container);border-color:var(--k-primary-container);transform:none;box-shadow:none}
+.larrow:hover{background:var(--k-primary);color:#fff}
+.larrow svg{color:var(--k-primary)}
+.larrow-prev{left:12px}
+.larrow-next{right:12px}
+
+/* --- TABLET: 3 visible --- */
+@media(min-width:601px){and(max-width:1024px){.lgrid{max-width:calc(3 * (350px + clamp(12px,2vw,16px)));}.lcard{max-max-width:calc((100% - 2 * clamp(12px,2vw,16px)) / 3)}}}
+
+/* --- MOBILE: 1.5 visible --- */
+@media(max-width:600px){.lgrid{max-width:calc(1.5 * (350px + clamp(12px,2vw,16px)));}.lcard{max-max-width:calc((100% - clamp(12px,2vw,16px)) / 1.5)}}
 .lempty{background:#fff;border:1px solid var(--k-line);border-radius:24px}
 .le-icon{
   background:var(--k-surface-container);
