@@ -395,27 +395,42 @@
     if (hIn) hIn.addEventListener('change', updateNightsDisplay);
     if (hOut) hOut.addEventListener('change', updateNightsDisplay);
 
-    /* ── STICKY SEARCH ON SCROLL ──────────────────────────────────── */
+    /* ── STICKY SEARCH EXPANSION ──────────────────────────────────── */
     var kPill = document.querySelector('.kpill');
-    var kPillCompact = null;
     if (kPill) {
       var lastScroll = 0;
+      var isExpanded = true; // Start expanded at top
       window.addEventListener('scroll', function() {
         var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
         if (currentScroll > 100 && currentScroll > lastScroll) {
-          // Scrolling down - add sticky class
-          kPill.classList.add('kpill-sticky');
+          // Scrolling down - compact
+          if (isExpanded) {
+            kPill.classList.add('kpill-sticky');
+            kPill.classList.remove('kpill-expanded');
+          }
+          isExpanded = false;
         } else if (currentScroll < 100) {
-          // At top - remove sticky class
+          // At top - expand
+          kPill.classList.add('kpill-expanded');
           kPill.classList.remove('kpill-sticky');
+          isExpanded = true;
+        } else if (!isExpanded && !kPill.classList.contains('kpill-sticky')) {
+          // User clicked to expand while scrolling
+          kPill.classList.add('kpill-expanded');
+          kPill.classList.remove('kpill-sticky');
+          isExpanded = true;
         }
         lastScroll = currentScroll <= 0 ? 0 : currentScroll;
       });
-      // Click compact bar to reopen full search
+      // Click compact bar to expand full search
       kPill.addEventListener('click', function(e) {
         if (kPill.classList.contains('kpill-sticky')) {
           kPill.classList.remove('kpill-sticky');
+          kPill.classList.add('kpill-expanded');
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (kPill.classList.contains('kpill-expanded')) {
+          // Click expanded bar collapses back
+          kPill.classList.remove('kpill-expanded');
         }
       });
     }
