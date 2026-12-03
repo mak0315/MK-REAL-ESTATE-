@@ -27,24 +27,40 @@
     return String(text).replace(/\s*,\s*Islamabad\s*$/i, '').trim();
   }
 
+  function money(v){
+    var n = parseInt(v, 10);
+    return isNaN(n) ? '' : n.toLocaleString('en-PK');
+  }
+
   function sync(){
     var where = areaLabel();
 
     var inEl = byId('hIn'), outEl = byId('hOut'), guestsEl = byId('hGuests');
 
-    var when = '';
-    if (inEl && inEl.value) {
-      when = fmtDate(inEl.value);
-      if (outEl && outEl.value) when += ' \u2013 ' + fmtDate(outEl.value);
-    }
+    var inTxt = (inEl && inEl.value) ? fmtDate(inEl.value) : '';
+    var outTxt = (outEl && outEl.value) ? fmtDate(outEl.value) : '';
 
-    var who = (guestsEl && guestsEl.value) ? guestsEl.value : '';
+    var who = (guestsEl && guestsEl.value) ? guestsEl.value + ' guests' : '';
 
-    setText('kPillWhere', where || 'Where do you want to stay?');
-    setText('kPillWhen', when || 'Add dates');
-    setText('kPillWho', who || 'Add guests');
+    var minEl = byId('hBudgetMin'), maxEl = byId('hBudgetMax');
+    var min = minEl ? minEl.value : '', max = maxEl ? maxEl.value : '';
+    var budget = '';
+    if (min && max) budget = 'PKR ' + money(min) + '\u2013' + money(max);
+    else if (min) budget = 'PKR ' + money(min) + '+';
+    else if (max) budget = 'Up to PKR ' + money(max);
+
+    setText('kPillWhere', where || 'Area or sector');
+    setText('kPillIn', inTxt || 'Add date');
+    setText('kPillOut', outTxt || 'Add date');
+    setText('kPillWho', who || '3\u20134 guests');
+    setText('kPillBudget', budget || 'Any budget');
+
+    var mobSub = [];
+    if (inTxt || outTxt) mobSub.push(inTxt + (outTxt ? ' \u2013 ' + outTxt : ''));
+    if (who) mobSub.push(who);
+    if (budget) mobSub.push(budget);
     setText('kPillMobT', where || 'Where to?');
-    setText('kPillMobS', (when || 'Add dates') + ' \u00b7 ' + (who || 'Add guests'));
+    setText('kPillMobS', mobSub.length ? mobSub.join(' \u00b7 ') : 'Add dates \u00b7 guests \u00b7 budget');
   }
 
   function setText(id, value){
@@ -69,7 +85,7 @@
     var body = modal.querySelector('.kmodal-body');
     if (!body) return;
 
-    var map = { where: 'kSecWhere', when: 'kSecWhen', who: 'kSecWho' };
+    var map = { where: 'kSecWhere', checkin: 'kSecWhen', checkout: 'kSecWhen', guests: 'kSecWho', budget: 'kSecBudget' };
     var target = section && map[section] ? byId(map[section]) : null;
 
     if (target) {
@@ -152,11 +168,11 @@
       el.addEventListener('input', sync);
     }
 
-    /* The area strip sets #hCity programmatically */
-    var strip = byId('astrip');
-    if (strip) {
-      strip.addEventListener('click', function(){
-        window.setTimeout(sync, 60);
+    /* Homepage category nav changes the visible listing set */
+    var cat = byId('kCat');
+    if (cat) {
+      cat.addEventListener('click', function(){
+        window.setTimeout(sync, 50);
       });
     }
 

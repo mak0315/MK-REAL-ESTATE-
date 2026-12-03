@@ -8,30 +8,94 @@
   function esc(s) { return String(s).replace(/[<>&"']/g, function(c) { return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmt(n){ return parseInt(n).toLocaleString('en-PK'); }
 
+  /* Self-contained line icons so cards work on pages without the SVG sprite */
+  var ICON_PATHS = {
+    'map-pin': '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    'heart': '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>',
+    'star': '<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9L12 3Z"/>',
+    'home': '<path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>',
+    'message': '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.8-.8L3 21l1.9-5.2a8.4 8.4 0 1 1 16.1-4.3Z"/>',
+    'shield': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+    'check': '<path d="M20 6 9 17l-5-5"/>'
+  };
+  function ico(name, cls) {
+    return '<svg class="kico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (ICON_PATHS[name] || '') + '</svg>';
+  }
+
+  function cleanAreaName(raw) {
+    var s = String(raw || '').trim();
+    var m = s.match(/\b([A-Z])\s*-\s*(\d{1,2})(?:\s*\/\s*\d+)?\b/) || s.match(/\b([A-Z])(\d{1,2})\b/);
+    if (m) return m[1].toUpperCase() + '-' + parseInt(m[2], 10);
+    if (/topcity/i.test(s)) return 'TopCity-1';
+    if (/river\s*hills/i.test(s)) return 'River Hills';
+    if (/kazani/i.test(s)) return 'Kazani Heights';
+    if (/\bdha\b/i.test(s)) return 'DHA';
+    if (/bahria/i.test(s)) return 'Bahria Town';
+    if (/gulberg/i.test(s)) return 'Gulberg Greens';
+    if (/bani\s*gala/i.test(s)) return 'Bani Gala';
+    if (/blue\s*area/i.test(s)) return 'Blue Area';
+    return '';
+  }
+
+  function locLabel(l) {
+    var area = cleanAreaName(l.area) || cleanAreaName(l.address) || cleanAreaName(l.city);
+    var isRwp = /rawalpindi/i.test(String(l.city || '') + ' ' + String(l.area || ''));
+    var city = isRwp ? 'Rawalpindi' : 'Islamabad';
+    return area ? area + ', ' + city : city;
+  }
+
+  function cleanAmenities(list) {
+    var out = [], seen = {};
+    (list || []).forEach(function(raw) {
+      var s = String(raw == null ? '' : raw);
+      if (!s) return;
+      s = s.replace(/\uFFFD\s*o?\s*"?/g, ' | ');
+      s = s.replace(/\s*\*\s*/g, ' | ');
+      s = s.replace(/(^|\s)-\s+/g, ' | ');
+      s = s.replace(/\s{2,}/g, ' | ');
+      var parts = s.split('|');
+      for (var i = 0; i < parts.length; i++) {
+        var a = parts[i].replace(/\uFFFD/g, '').replace(/^[\s\-*]+|[\s.,;]+$/g, '').trim();
+        if (a.length < 2 || a.length > 90) continue;
+        var key = a.toLowerCase();
+        if (seen[key]) continue;
+        seen[key] = 1;
+        out.push(a);
+      }
+    });
+    return out;
+  }
+
   /* Reusable Property Card UI Component */
   window.PropertyCard = function(l) {
-    var imgUrl = (l.gallery && l.gallery[0]) ? l.gallery[0] : (l.image || 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80');
+    var title = String(l.title || l.type || 'Stay').trim();
+    var imgUrl = (l.gallery && l.gallery[0]) ? l.gallery[0] : (l.image || '');
     var isSaved = (typeof favs !== 'undefined' && favs.has) ? favs.has(l.id || l.slug) : false;
     var cardId = l.id || l.slug || (l.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'property-' + Math.random().toString(36).substr(2,6);
-    
+    var hasRating = parseFloat(l.rating) > 0 && parseInt(l.reviews, 10) > 0;
+    var rate = hasRating ? '<div class="lrate">' + ico('star') + ' ' + parseFloat(l.rating).toFixed(1) + '</div>' : '';
+    var media = imgUrl
+      ? '<img src="' + esc(imgUrl) + '" alt="' + esc(title) + '" loading="lazy">'
+      : '<div class="limg-ph">' + ico('home') + '</div>';
+
     return `
-      <div class="lcard rv" data-id="${cardId}" data-cat="${l.category || 'all'}" onclick="showPropertyDetail('${cardId.replace(/'/g, "\\'")}', event)" style="cursor:pointer">
+      <div class="lcard rv" data-id="${cardId}" data-cat="${esc(l.category || 'all')}" onclick="showPropertyDetail('${cardId.replace(/'/g, "\\'")}', event)" style="cursor:pointer">
         <div class="limg">
-          <img src="${imgUrl}" alt="${l.title || l.type}" loading="lazy">
-          <button class="lfav ${isSaved ? 'saved' : ''}" onclick="togFav(this);event.stopPropagation()" aria-label="Save Favorite">${isSaved ? '♥' : '♡'}</button>
-          <button class="lshare" onclick="shareProperty('${(l.title || l.type).replace(/'/g, "\\'")}', '${cardId.replace(/'/g, "\\'")}', event)" aria-label="Share property"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+          ${media}
+          <button class="lfav ${isSaved ? 'saved' : ''}" onclick="togFav(this);event.stopPropagation()" aria-label="Save favourite">${ico('heart')}</button>
+          <button class="lshare" onclick="shareProperty('${title.replace(/'/g, "\\'")}', '${cardId.replace(/'/g, "\\'")}', event)" aria-label="Share property"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
           ${l.featured ? '<div class="lbadge">Featured</div>' : ''}
         </div>
         <div class="ldet">
           <div class="ltop">
-            <span class="ltype">${l.type || 'Stay'}</span>
-            <div class="lrate">★ ${l.rating || '4.9'}</div>
+            <span class="ltype">${esc(String(l.type || 'Stay').trim())}</span>
+            ${rate}
           </div>
-          <h3 class="lname">${l.title || (l.beds + ' Bed ' + l.type)}</h3>
-          <p class="lloc">📍 ${l.city || l.area || 'Islamabad'}</p>
+          <h3 class="lname">${esc(title)}</h3>
+          <p class="lloc">${ico('map-pin')} ${esc(locLabel(l))}</p>
           <div class="lbot">
             <div class="lprice"><strong>PKR ${fmt(l.price)}</strong> / night</div>
-            <button class="btn btn-p btn-sm" onclick="bookNow('${cardId.replace(/'/g, "\\'")}');event.stopPropagation()">Book Now</button>
+            <button class="btn btn-p btn-sm" onclick="bookNow('${cardId.replace(/'/g, "\\'")}');event.stopPropagation()">Reserve</button>
           </div>
         </div>
       </div>
@@ -53,42 +117,48 @@
     if (prop.gallery && prop.gallery.length) {
       prop.gallery.forEach(function(g) { if (allImages.indexOf(g) === -1) allImages.push(g); });
     }
-    if (allImages.length === 0) allImages.push('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80');
     window._pdImages = allImages;
     var imgCount = allImages.length;
     var imgCounter = imgCount > 1 ? '<span class="pd-img-count">1/' + imgCount + '</span>' : '';
-    var scrollGallery = '<div class="pd-scroll-gallery">' + allImages.map(function(g, i) {
-      return '<img src="' + g + '" alt="Photo ' + (i+1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" onclick="openImgZoom(this)" data-idx="' + i + '">';
-    }).join('') + '</div>';
-    var amenities = (prop.amenities && prop.amenities.length > 0) ? prop.amenities : ['WiFi','AC','Kitchen'];
-    var amenityHtml = amenities.map(function(a){ return '<span class="pd-tag">' + a + '</span>'; }).join('');
+    var scrollGallery = imgCount
+      ? '<div class="pd-scroll-gallery">' + allImages.map(function(g, i) {
+          return '<img src="' + esc(g) + '" alt="Photo ' + (i+1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" onclick="openImgZoom(this)" data-idx="' + i + '">';
+        }).join('') + '</div>'
+      : '<div class="pd-photo-ph">' + ico('home') + '<span>Photos are being confirmed with the host</span></div>';
+    var amenities = cleanAmenities(prop.amenities);
+    var amenityHtml = amenities.length
+      ? amenities.map(function(a){ return '<span class="pd-tag">' + esc(a) + '</span>'; }).join('')
+      : '<p class="pd-empty-note">Amenity details are being confirmed with the host.</p>';
+    var title = String(prop.title || prop.type || 'Stay').trim();
+    var hasRating = parseFloat(prop.rating) > 0 && parseInt(prop.reviews, 10) > 0;
+    var ratingItem = hasRating ? '<div class="pd-meta-item"><div class="pd-meta-label">Rating</div><div class="pd-meta-val">' + ico('star') + ' ' + parseFloat(prop.rating).toFixed(1) + '</div></div>' : '';
     var pdSlug = (prop.id || prop.slug || '');
     document.getElementById('pdModalBody').innerHTML = `
       <button class="pd-close" onclick="closePD()" aria-label="Close">&times;</button>
-      <button class="pd-share" onclick="shareProperty('${(prop.title || prop.type).replace(/'/g, "\\'")}', '${pdSlug.replace(/'/g, "\\'")}')" aria-label="Share property"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+      <button class="pd-share" onclick="shareProperty('${title.replace(/'/g, "\\'")}', '${pdSlug.replace(/'/g, "\\'")}')" aria-label="Share property"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
       ${prop.featured ? '<div class="pd-feat-badge">Featured</div>' : ''}
       ${imgCounter}
       ${scrollGallery}
       <div class="pd-content">
         <div class="pd-main">
-          <div class="pd-type">${prop.type || 'Stay'}</div>
-          <h2 class="pd-title">${prop.title || prop.type}</h2>
-          <p class="pd-loc">📍 ${prop.city || prop.area || 'Islamabad'}${prop.address ? ' · ' + prop.address : ''}</p>
+          <div class="pd-type">${esc(String(prop.type || 'Stay').trim())}</div>
+          <h2 class="pd-title">${esc(title)}</h2>
+          <p class="pd-loc">${ico('map-pin')} ${esc(locLabel(prop))}${prop.address ? ' &middot; ' + esc(prop.address) : ''}</p>
           <div class="pd-meta">
-            <div class="pd-meta-item"><div class="pd-meta-label">Beds</div><div class="pd-meta-val">${prop.beds || '1'}</div></div>
-            <div class="pd-meta-item"><div class="pd-meta-label">Baths</div><div class="pd-meta-val">${prop.baths || 1}</div></div>
-            <div class="pd-meta-item"><div class="pd-meta-label">Guests</div><div class="pd-meta-val">${prop.maxGuests || 2}</div></div>
-            <div class="pd-meta-item"><div class="pd-meta-label">Rating</div><div class="pd-meta-val">★ ${prop.rating || '4.9'}</div></div>
+            <div class="pd-meta-item"><div class="pd-meta-label">Beds</div><div class="pd-meta-val">${esc(prop.beds || '1')}</div></div>
+            <div class="pd-meta-item"><div class="pd-meta-label">Baths</div><div class="pd-meta-val">${esc(prop.baths || 1)}</div></div>
+            <div class="pd-meta-item"><div class="pd-meta-label">Guests</div><div class="pd-meta-val">${esc(prop.maxGuests || 2)}</div></div>
+            ${ratingItem}
           </div>
-          <div class="pd-desc">${prop.body || prop.description || 'A comfortable, verified stay in Islamabad.'}</div>
+          <div class="pd-desc">${prop.body || prop.description || 'Details for this stay are being finalised. Message us for current photos and availability.'}</div>
           <h3 class="pd-section-title">Amenities</h3>
           <div class="pd-amenities">${amenityHtml}</div>
         </div>
         <div class="pd-sidebar">
           <div class="pd-price-box">
             <div class="pd-price">PKR ${fmt(prop.price)}<span> / night</span></div>
-            <button class="btn btn-p" style="width:100%" onclick="closePD();setTimeout(function(){bookNow('${pdSlug.replace(/'/g, "\\'")}')},50)">&#128172; Book Now</button>
-            <p class="pd-trust">CNIC-verified host · Secure payments · Pay in PKR</p>
+            <button class="btn btn-p" style="width:100%" onclick="closePD();setTimeout(function(){bookNow('${pdSlug.replace(/'/g, "\\'")}')},50)">Reserve</button>
+            <p class="pd-trust">${ico('shield')} Availability and payment are confirmed with your host</p>
           </div>
         </div>
       </div>
@@ -305,11 +375,14 @@
     var propGuests = prop.maxGuests || '4';
     var propPrice = prop.price || 0;
 
-    var propImg = prop.image || (Array.isArray(prop.gallery) && prop.gallery[0]) ||
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=75';
+    var propImg = prop.image || (Array.isArray(prop.gallery) && prop.gallery[0]) || '';
+
+    var propMedia = propImg
+      ? '<div class="bk-pi-imgwrap"><img class="bk-pi-img" src="' + esc(propImg) + '" alt="' + esc(propTitle) + '"></div>'
+      : '<div class="bk-pi-imgwrap bk-pi-ph">' + ico('home') + '</div>';
 
     document.getElementById('bkPropInfo').innerHTML =
-      '<div class="bk-pi-imgwrap"><img class="bk-pi-img" src="' + esc(propImg) + '" alt="' + esc(propTitle) + '"></div>'
+      propMedia
       + '<div class="bk-pi-main">'
         + '<div class="bk-pi-row">'
           + '<div><div class="bk-pi-title">' + esc(propTitle) + '</div>'
@@ -466,16 +539,18 @@
     var done = document.getElementById('bkDone');
     if (!done) return;
     var p = data.property || {};
-    var img = p.image || (Array.isArray(p.gallery) && p.gallery[0]) ||
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=75';
+    var img = p.image || (Array.isArray(p.gallery) && p.gallery[0]) || '';
     var loc = p.address || [p.area, p.city].filter(Boolean).join(', ') || 'Islamabad';
+    var media = img
+      ? '<div class="bk-pi-imgwrap"><img class="bk-pi-img" src="' + esc(img) + '" alt="' + esc(p.title || p.type || 'Property') + '"></div>'
+      : '<div class="bk-pi-imgwrap bk-pi-ph">' + ico('home') + '</div>';
 
     done.innerHTML =
-      '<div class="bk-done-ic" aria-hidden="true">&#10003;</div>'
-      + '<h3 class="bk-done-title">Checked Out &#10003;</h3>'
-      + '<p class="bk-done-msg">Your booking has been checked out successfully.</p>'
+      '<div class="bk-done-ic" aria-hidden="true">' + ico('check') + '</div>'
+      + '<h3 class="bk-done-title">Booking summary</h3>'
+      + '<p class="bk-done-msg">Review your details below. Nothing has been charged. Message us on WhatsApp to confirm availability before paying anyone.</p>'
       + '<div class="bk-prop-info">'
-        + '<div class="bk-pi-imgwrap"><img class="bk-pi-img" src="' + esc(img) + '" alt="' + esc(p.title || p.type || 'Property') + '"></div>'
+        + media
         + '<div class="bk-pi-main">'
           + '<div class="bk-pi-title">' + esc(p.title || p.type || 'Property') + '</div>'
           + '<div class="bk-pi-id">' + esc(loc) + '</div>'

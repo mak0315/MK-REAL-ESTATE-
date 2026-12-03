@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var VERSION = 'korda-v11';
+var VERSION = 'korda-v12';
 
 var CORE = [
   '/',

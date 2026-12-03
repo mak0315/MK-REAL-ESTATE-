@@ -211,9 +211,161 @@
     submitSearch(data);
   };
 
-  /* ── CATEGORY FILTER (unchanged, for listing filter buttons) ────── */
+  /* ── HOMEPAGE CATEGORY NAV (All Homes / Venues / Services) ─────── */
 
+  var kEmptyDefault = null;
+
+  function isVenue(p) {
+    var text = ((p.category || '') + ' ' + (p.type || '') + ' ' + (p.title || '')).toLowerCase();
+    return /venue|banquet|event|marquee|hall/.test(text);
+  }
+
+  function kButtons() {
+    return document.querySelectorAll('#kCat .kcat-b');
+  }
+
+  function kSetActive(key) {
+    var btns = kButtons();
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-cat') === key;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function kGrid() { return document.getElementById('lgrid'); }
+  function kEmptyEl() { return document.getElementById('le'); }
+  function kServicesEl() { return document.getElementById('kServices'); }
+
+  function kRememberEmpty() {
+    var le = kEmptyEl();
+    if (le && kEmptyDefault === null) kEmptyDefault = le.innerHTML;
+  }
+
+  function kShowGrid(show) {
+    var grid = kGrid();
+    if (grid) grid.style.display = show ? '' : 'none';
+  }
+
+  function kShowServices(show) {
+    var panel = kServicesEl();
+    if (panel) panel.hidden = !show;
+    var grid = kGrid();
+    var le = kEmptyEl();
+    if (show) {
+      if (grid) grid.style.display = 'none';
+      if (le) le.style.display = 'none';
+    }
+  }
+
+  function kRestoreEmpty() {
+    var le = kEmptyEl();
+    if (le && kEmptyDefault !== null) le.innerHTML = kEmptyDefault;
+  }
+
+  function kCustomEmpty(title, body) {
+    var le = kEmptyEl();
+    if (!le) return;
+    kRememberEmpty();
+    le.innerHTML =
+      '<div class="le-icon"><svg class="kico" aria-hidden="true"><use href="#ki-home"></use></svg></div>' +
+      '<h3 class="t-h3" style="color:var(--ink);margin-bottom:10px">' + title + '</h3>' +
+      '<p class="body" style="max-width:460px;margin:0 auto 24px">' + body + '</p>' +
+      '<div style="display:flex;gap:11px;justify-content:center;flex-wrap:wrap">' +
+      '<button type="button" class="btn btn-p" onclick="kCategory(\'homes\')">Show all homes <svg class="kico" aria-hidden="true"><use href="#ki-arrow-right"></use></svg></button>' +
+      '<a href="https://wa.me/923155881733?text=Hi+Kor+Da%2C+I%27m+looking+for+a+stay" target="_blank" rel="noopener" class="btn btn-o"><svg class="kico" aria-hidden="true"><use href="#ki-message"></use></svg> Ask on WhatsApp</a>' +
+      '</div>';
+    le.style.display = 'block';
+  }
+
+  function kScroll() {
+    setTimeout(function() {
+      var el = document.getElementById('listings');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+
+  async function kRender(filters, emptyTitle, emptyBody) {
+    window.kSetCategoryView && window.kSetCategoryView('homes');
+    kSetActive('homes');
+    kShowServices(false);
+    kShowGrid(true);
+    kRestoreEmpty();
+
+    var results = await window.PropertyService.search(filters || {});
+    window.renderListings(results);
+
+    if (!results || results.length === 0) {
+      kCustomEmpty(
+        emptyTitle || 'No stays match this filter yet.',
+        emptyBody || 'We only show homes that are actually published. Try another area or ask us on WhatsApp and we will check what is available.'
+      );
+    }
+    kScroll();
+    return results;
+  }
+
+  window.kCategory = async function(key, btn) {
+    key = key || 'homes';
+    if (btn) btn = btn; /* keep signature parity with inline handlers */
+    kSetActive(key);
+    kRememberEmpty();
+
+    if (key === 'services') {
+      kShowServices(true);
+      kScroll();
+      return;
+    }
+
+    kShowServices(false);
+
+    if (key === 'venues') {
+      var all = await window.PropertyService.getAll();
+      var venues = (all || []).filter(isVenue);
+      kShowGrid(true);
+      kRestoreEmpty();
+      window.renderListings(venues);
+      if (!venues.length) {
+        kCustomEmpty(
+          'Venues are not listed yet.',
+          'We only publish venues once a real space is onboarded and verified. Planning an event in Islamabad? Message us and we will tell you honestly what we can arrange.'
+        );
+      }
+      kScroll();
+      return;
+    }
+
+    /* All Homes: reset to every published home */
+    await kRender({});
+  };
+
+  window.kFilterCategory = function(cat) {
+    return kRender(
+      { category: cat },
+      'No homes in this category yet.',
+      'We add homes only when hosts are onboarded. Browse all homes or tell us what you need on WhatsApp.'
+    );
+  };
+
+  window.kFilterType = function(type) {
+    return kRender(
+      { type: type },
+      'No ' + String(type).toLowerCase() + ' stays listed right now.',
+      'This filter has no published matches yet. Browse all homes or ask us to check availability.'
+    );
+  };
+
+  window.kFilterArea = function(area) {
+    return kRender(
+      { area: area },
+      'No published stays in this area yet.',
+      'We would rather show nothing than invent a listing. Ask us on WhatsApp and we will check nearby availability.'
+    );
+  };
+
+  /* Kept for other pages that still use the .fp filter row (Explore). */
   window.fCat = async function(btn) {
+    if (!btn) return;
     var fps = document.querySelectorAll('.fp');
     for (var i = 0; i < fps.length; i++) {
       fps[i].classList.remove('on');
@@ -228,11 +380,11 @@
 
   window.gFilter = async function(cat) {
     var btn = document.querySelector('.fp[data-cat="' + cat + '"]') || document.querySelector('.fp[data-cat="all"]');
-    if (btn) window.fCat(btn);
-    setTimeout(function() {
-      var el = document.getElementById('listings');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
+    if (btn) return window.fCat(btn);
+
+    /* Homepage fallback: no .fp row, use the shared category filter */
+    if (cat === 'family' || cat === 'business') return window.kFilterCategory(cat);
+    return window.kRenderAll ? window.kRenderAll() : window.kCategory('homes');
   };
 
   /* ── BOOT ───────────────────────────────────────────────────────── */
