@@ -136,7 +136,15 @@ body{background:var(--k-surface);color:var(--k-ink)}
   line-height:1;
 }
 #nav.sc .nname{color:var(--k-primary)}
-.ntag{display:none;font-family:varurdu;font-size:.7rem;line-height:1.9;color:var(--k-muted);margin-inline-start:4px;padding-top:4px}
+.ntag{
+  display:none;
+  font-family:var(--urdu);
+  font-size:.7rem;
+  line-height:1.9;
+  color:var(--k-muted);
+  margin-inline-start:4px;
+  padding-top:4px;
+}
 .nlinks{gap:4px}
 .nl{
   padding:8px 13px;
@@ -525,7 +533,7 @@ body{background:var(--k-surface);color:var(--k-ink)}
 
 /* --- Desktop: 4 cards visible --- */
 @media(min-width:1025px){
-  .lgrid{max-width:calc(4 * (350px + clamp(12px,2vw,16px)))};
+  .lgrid{max-width:calc(4 * (350px + clamp(12px,2vw,16px)));};
 }
 
 /* --- Tablet: 2 cards visible --- */
@@ -533,12 +541,10 @@ body{background:var(--k-surface);color:var(--k-ink)}
   .lgrid{max-width:calc(2 * (350px + clamp(12px,2vw,16px)))};
 }
 
-/* --- Mobile: 1 card + partial next visible ---
-     max-width slightly exceeds 1 card width so the first card loads fully
-     and a preview of the second communicates "more available" */
+/* --- Mobile: 1 card + partial next --- */
 @media(max-width:600px){
-  .lgrid{max-width:calc(1 * (350px + clamp(12px,2vw,16px)) + clamp(12px,2vw,20px)};
-  .lcard{max-width:none};
+  .lgrid{max-width:calc(1 * (350px + clamp(12px,2vw,16px)))};
+  .lcard{max-max-width:calc((100% - clamp(12px,2vw,16px)) / 1)};
 }
 
 /* ---------- DETAIL + BOOKING MEDIA FALLBACKS ---------- */
@@ -620,6 +626,7 @@ body{background:var(--k-surface);color:var(--k-ink)}
 }
 .cc-t{font-size:1.06rem;font-weight:600;color:var(--k-primary);margin-bottom:5px}
 .cc-d{font-size:.81rem;color:var(--k-muted);line-height:1.6}
+.cc-c{background:var(--k-surface-container);color:var(--k-primary);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase}
 
 /* ---------- TRUST ---------- */
 .tc{
@@ -720,7 +727,7 @@ body{background:var(--k-surface);color:var(--k-ink)}
 .fl{color:var(--k-muted);letter-spacing:.13em}
 .am{background:var(--k-surface-container);border-color:var(--k-line);color:var(--k-muted)}
 .am.on{background:var(--k-primary);border-color:var(--k-primary);color:#fff}
-.pdrop{background:var(--k-surface-container);border-color:var(--k-outline);border-radius:16px}
+.pdrop{background:var(--k-surface-low);border-color:var(--k-outline);border-radius:16px}
 .pdrop:hover,.pdrop.drag{background:var(--k-surface-container);border-color:var(--k-primary)}
 .agree{background:var(--k-surface-low);border-color:var(--k-line);border-radius:14px}
 
@@ -813,13 +820,20 @@ footer{
   max-width:calc(25% - 8px);
   margin:0 4px;
 }
-.mnav-i.on{color:var(--k-primary)}
-.mnav-i:hover{color:var(--k-primary);background:none}
+.mnav-i.on{
+  color:var(--k-primary);
+}
+.mnav-i:hover{
+  color:var(--k-primary);
+  background:none;
+}
 .mnav-i.on .mnav-ic .kico{
   stroke:var(--k-primary);
   fill:var(--k-primary);
 }
-.mnav-i.on .mnav-lb{color:var(--k-primary)}
+.mnav-i.on .mnav-lb{
+  color:var(--k-primary);
+}
 .mnav-i .mnav-ic .kico{
   width:21px;
   height:21px;
@@ -846,7 +860,7 @@ footer{
 .msheet{background:var(--k-surface)}
 .mp-card,.mpf{background:#fff;border-color:var(--k-line)}
 .ctab.on{color:var(--k-primary)}
-.cpanel{background:var(--k-line)}
+.cpanel{background:#fff;border-color:var(--k-line)}
 
 /* ---------- INLINE ICON SIZING ---------- */
 .cc-e .kico,.tc-icon .kico{width:24px;height:24px;stroke-width:1.7}
@@ -1033,11 +1047,26 @@ footer{
   border-radius:9999px;
   background:var(--k-primary);
   color:#fff;
-  box-shadow:0 6px 16x rgba(23,63,53,.22);
+  box-shadow:0 6px 16px rgba(23,63,53,.22);
   transition:background .2s var(--ease),transform .2s var(--ease);
 }
 .kpill:hover .kgo{background:var(--k-primary-container);transform:scale(1.04)}
 .kmob,.kmob-ico{display:none}
+
+@media(max-width:1040px){
+  .kseg{padding:7px 11px}
+  .kval{font-size:.76rem}
+}
+
+@media(max-width:700px){
+  .kpill{height:auto;padding:9px 10px 9px 12px;gap:7px}
+  .kseg,.kdiv{display:none}
+  .kmob-ico{display:flex;align-items:center;justify-content:center;width:24px;color:var(--k-primary-container);flex:0 0 auto}
+  .kmob{display:flex;flex-direction:column;justify-content:center;flex:1 1 auto;min-width:0;padding:2px}
+  .kmob-t{font-size:.84rem;font-weight:600;color:var(--k-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kmob-s{font-size:.72rem;color:var(--k-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kgo{width:44px;height:44px}
+}
 
 /* ---------- SEARCH DIALOG ---------- */
 .kmodal{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:18px}
