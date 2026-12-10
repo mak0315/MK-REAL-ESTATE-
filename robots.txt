@@ -1,8 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /test-pricing.html
 
-# Disallow nothing critical; keep all public pages crawlable
-Disallow:
-
-# Sitemap location
+# Public pages (home, properties, about, contact, team, location guides and blog) remain crawlable.
 Sitemap: https://mkrealestate.vercel.app/sitemap.xml

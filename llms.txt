@@ -24,19 +24,19 @@ Region served: Havelian, Sultanpur, Abbottabad, Hazara, Haripur, Mansehra
 
 ## Important pages
 - Home: https://mkrealestate.vercel.app/
-- Properties: https://mkrealestate.vercel.app/properties.html
-- About & Commission: https://mkrealestate.vercel.app/about.html
-- Our Team: https://mkrealestate.vercel.app/founders.html
-- Contact: https://mkrealestate.vercel.app/contact.html
+- Properties: https://mkrealestate.vercel.app/properties/
+- About & Commission: https://mkrealestate.vercel.app/about/
+- Our Team: https://mkrealestate.vercel.app/team/
+- Contact: https://mkrealestate.vercel.app/contact/
 - Blog: https://mkrealestate.vercel.app/blog/
 
 ## Location landing pages
-- Property Dealer in Havelian: https://mkrealestate.vercel.app/property-dealer-havelian/
-- Real Estate in Sultanpur: https://mkrealestate.vercel.app/real-estate-sultanpur/
-- Property Dealer in Abbottabad: https://mkrealestate.vercel.app/property-dealer-abbottabad/
-- Real Estate in Hazara: https://mkrealestate.vercel.app/real-estate-hazara/
-- Real Estate in Haripur: https://mkrealestate.vercel.app/real-estate-haripur/
-- Real Estate in Mansehra: https://mkrealestate.vercel.app/real-estate-mansehra/
+- Property Dealer in Havelian: https://mkrealestate.vercel.app/locations/havelian/
+- Real Estate in Sultanpur: https://mkrealestate.vercel.app/locations/sultanpur/
+- Property Dealer in Abbottabad: https://mkrealestate.vercel.app/locations/abbottabad/
+- Real Estate in Hazara: https://mkrealestate.vercel.app/locations/hazara/
+- Real Estate in Haripur: https://mkrealestate.vercel.app/locations/haripur/
+- Real Estate in Mansehra: https://mkrealestate.vercel.app/locations/mansehra/
 
 ## Blog articles
 - Complete Guide to Buying Property in Havelian, Abbottabad

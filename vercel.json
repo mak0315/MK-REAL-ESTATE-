@@ -5,6 +5,19 @@
     { "src": "^/admin$", "status": 301, "headers": { "Location": "/admin/" } },
     { "src": "/admin/(.*)", "headers": { "content-type": "text/html" }, "dest": "/admin/index.html" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
+
+    { "src": "^/index\\.html$", "status": 301, "headers": { "Location": "/" } },
+    { "src": "^/about\\.html$", "status": 301, "headers": { "Location": "/about/" } },
+    { "src": "^/contact\\.html$", "status": 301, "headers": { "Location": "/contact/" } },
+    { "src": "^/properties\\.html$", "status": 301, "headers": { "Location": "/properties/" } },
+    { "src": "^/founders\\.html$", "status": 301, "headers": { "Location": "/team/" } },
+    { "src": "^/property-dealer-havelian/?$", "status": 301, "headers": { "Location": "/locations/havelian/" } },
+    { "src": "^/real-estate-sultanpur/?$", "status": 301, "headers": { "Location": "/locations/sultanpur/" } },
+    { "src": "^/property-dealer-abbottabad/?$", "status": 301, "headers": { "Location": "/locations/abbottabad/" } },
+    { "src": "^/real-estate-hazara/?$", "status": 301, "headers": { "Location": "/locations/hazara/" } },
+    { "src": "^/real-estate-haripur/?$", "status": 301, "headers": { "Location": "/locations/haripur/" } },
+    { "src": "^/real-estate-mansehra/?$", "status": 301, "headers": { "Location": "/locations/mansehra/" } },
+
     { "handle": "filesystem" },
     { "src": "^/properties/[^/]+\\.html$", "dest": "/property.html" },
     { "src": "/(.*)", "dest": "/$1" }

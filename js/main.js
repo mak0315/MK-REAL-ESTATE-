@@ -71,23 +71,23 @@
 
   /* ---------- Navigation ---------- */
   const nav = [
-    ["/index.html", "Home", "home"],
-    ["/properties.html", "Properties", "properties"],
-    ["/index.html#locations", "Locations", "locations"],
-    ["/about.html", "About Us", "about"],
-    ["/contact.html", "Contact", "contact"]
+    ["/", "Home", "home"],
+    ["/properties/", "Properties", "properties"],
+    ["/locations/havelian/", "Locations", "locations"],
+    ["/about/", "About Us", "about"],
+    ["/contact/", "Contact", "contact"]
   ];
 
   const locationsDropdown = `
     <li class="has-dropdown" id="navLocations">
       <button class="drop-btn" aria-expanded="false" aria-controls="dropLocations">Locations <span class="arrow">▾</span></button>
       <ul class="drop-menu" id="dropLocations">
-        <li><a href="/property-dealer-havelian/">Property Dealer in Havelian</a></li>
-        <li><a href="/real-estate-sultanpur/">Real Estate in Sultanpur</a></li>
-        <li><a href="/property-dealer-abbottabad/">Property Dealer in Abbottabad</a></li>
-        <li><a href="/real-estate-hazara/">Real Estate in Hazara</a></li>
-        <li><a href="/real-estate-haripur/">Real Estate in Haripur</a></li>
-        <li><a href="/real-estate-mansehra/">Real Estate in Mansehra</a></li>
+        <li><a href="/locations/havelian/">Property Dealer in Havelian</a></li>
+        <li><a href="/locations/sultanpur/">Real Estate in Sultanpur</a></li>
+        <li><a href="/locations/abbottabad/">Property Dealer in Abbottabad</a></li>
+        <li><a href="/locations/hazara/">Real Estate in Hazara</a></li>
+        <li><a href="/locations/haripur/">Real Estate in Haripur</a></li>
+        <li><a href="/locations/mansehra/">Real Estate in Mansehra</a></li>
       </ul>
     </li>`;
 
@@ -107,7 +107,7 @@
 
   const header = `
   <header class="site-header"><div class="wrap nav">
-    <a class="logo" href="/index.html" aria-label="MK Real Estate — home">
+    <a class="logo" href="/" aria-label="MK Real Estate — home">
       <span class="logo-mark">MK</span>
       <span class="logo-text"><span class="logo-word">MK REAL ESTATE</span><span class="logo-sub">Property Dealers</span></span>
     </a>
@@ -164,20 +164,24 @@
     name: SITE.name,
     potentialAction: {
       "@type": "SearchAction",
-      target: SITE.url + "/properties.html?q={search_term_string}",
+      target: SITE.url + "/properties/?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
 
-  ld(orgSchema);
-  ld(webSiteSchema);
+  /* Static pages ship their own JSON-LD in <head>. Only inject the shared
+     schema when the page has none, so @id definitions are not duplicated. */
+  if (!document.querySelector('script[type="application/ld+json"]')) {
+    ld(orgSchema);
+    ld(webSiteSchema);
+  }
 
   /* ---------- Footer ---------- */
-  const footer = `
+  const footerHtml = `
   <footer class="site-footer"><div class="wrap">
     <div class="footer-top">
       <div>
-        <a class="logo" href="/index.html" aria-label="MK Real Estate — home">
+        <a class="logo" href="/" aria-label="MK Real Estate — home">
           <span class="logo-mark">MK</span>
           <span class="logo-text"><span class="logo-word">MK REAL ESTATE</span><span class="logo-sub">Property Dealers</span></span>
         </a>
@@ -190,32 +194,32 @@
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="/index.html">Home</a></li>
-          <li><a href="/properties.html">Properties</a></li>
-          <li><a href="/about.html">About Us</a></li>
-          <li><a href="/founders.html">Our Team</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/properties/">Properties</a></li>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/team/">Our Team</a></li>
+          <li><a href="/contact/">Contact</a></li>
           <li><a href="/blog/">Blog &amp; Guides</a></li>
         </ul>
       </div>
       <div>
         <h4>Property Types</h4>
         <ul>
-          <li><a href="/properties.html?type=House">Houses</a></li>
-          <li><a href="/properties.html?type=Residential+Plot">Residential Plots</a></li>
-          <li><a href="/properties.html?type=Commercial">Commercial Properties</a></li>
-          <li><a href="/properties.html?type=Agricultural+Land">Agricultural Land</a></li>
+          <li><a href="/properties/?type=House">Houses</a></li>
+          <li><a href="/properties/?type=Residential+Plot">Residential Plots</a></li>
+          <li><a href="/properties/?type=Commercial">Commercial Properties</a></li>
+          <li><a href="/properties/?type=Agricultural+Land">Agricultural Land</a></li>
         </ul>
       </div>
       <div>
         <h4>Locations</h4>
         <ul>
-          <li><a href="/property-dealer-havelian/">Havelian</a></li>
-          <li><a href="/real-estate-sultanpur/">Sultanpur</a></li>
-          <li><a href="/property-dealer-abbottabad/">Abbottabad</a></li>
-          <li><a href="/real-estate-hazara/">Hazara Region</a></li>
-          <li><a href="/real-estate-haripur/">Haripur</a></li>
-          <li><a href="/real-estate-mansehra/">Mansehra</a></li>
+          <li><a href="/locations/havelian/">Havelian</a></li>
+          <li><a href="/locations/sultanpur/">Sultanpur</a></li>
+          <li><a href="/locations/abbottabad/">Abbottabad</a></li>
+          <li><a href="/locations/hazara/">Hazara Region</a></li>
+          <li><a href="/locations/haripur/">Haripur</a></li>
+          <li><a href="/locations/mansehra/">Mansehra</a></li>
         </ul>
       </div>
       <div>
@@ -228,10 +232,13 @@
     </div>
     <div class="foot-bottom">
       <span>© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.</span>
-      <span>Commission: ${SITE.commission.seller}% seller · ${SITE.commission.buyer}% buyer · <a href="/about.html">Terms</a></span>
+      <span>Commission: ${SITE.commission.seller}% seller · ${SITE.commission.buyer}% buyer · <a href="/about/">Terms</a></span>
     </div>
-  </div></footer>
+  </div></footer>`;
 
+  /* WhatsApp widgets are appended separately so pages with a static footer
+     (crawlable HTML links) still get the chat button and chooser modal. */
+  const waWidgets = `
   <button class="wa-float" data-wa="${DEFAULT_MSG}" aria-label="Chat on WhatsApp">${ICON.wa}</button>
 
   <div class="modal" id="waModal"><div class="modal-box">
@@ -241,7 +248,9 @@
     <div id="waOwners"></div>
   </div></div>`;
   if (!document.querySelector(".site-footer")) {
-    document.body.insertAdjacentHTML("beforeend", footer);
+    document.body.insertAdjacentHTML("beforeend", footerHtml + waWidgets);
+  } else if (!document.getElementById("waModal")) {
+    document.body.insertAdjacentHTML("beforeend", waWidgets);
   }
 
   /* ---------- WhatsApp chooser ---------- */
@@ -479,7 +488,7 @@
     }
     const p = findPropertyLocal(slug);
     if (!p) {
-      propDetail.innerHTML = `<div class="empty-state"><h3>This listing is no longer available</h3><p>It may have been sold, rented or removed. Browse our current listings, or tell us what you are looking for and we will help you find something similar.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="/properties.html" class="btn btn-solid">Browse All Properties</a><button class="btn btn-gold" data-wa="${DEFAULT_MSG}">Tell Us What You Need</button></div></div>`;
+      propDetail.innerHTML = `<div class="empty-state"><h3>This listing is no longer available</h3><p>It may have been sold, rented or removed. Browse our current listings, or tell us what you are looking for and we will help you find something similar.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="/properties/" class="btn btn-solid">Browse All Properties</a><button class="btn btn-gold" data-wa="${DEFAULT_MSG}">Tell Us What You Need</button></div></div>`;
     } else {
       const waMsg = `Hello ${SITE.short},\n\nI am interested in this property:\n\nProperty: ${p.title}\nLocation: ${p.location}\nType: ${p.type}\nArea: ${formatArea(p.area, p.areaUnit)}\nAsking Price: ${formatPrice(p.price, p.purpose)}\nListing ID: ${p.id}\n\nPlease share more details and arrange a site visit.`;
       const hasPrice = typeof p.price === "number" && !isNaN(p.price);
@@ -720,7 +729,7 @@ Message: ${f.msg.value || "-"}`);
       </section>
       <section style="padding-top:54px">
         <div class="wrap">
-          <div class="breadcrumbs"><a href="../index.html">Home</a><span class="sep">›</span><a href="../blog/">Blog</a><span class="sep">›</span><span>Article</span></div>
+          <div class="breadcrumbs"><a href="/">Home</a><span class="sep">›</span><a href="/blog/">Blog</a><span class="sep">›</span><span>Article</span></div>
           <div class="blog-article">
             <header>
               <div class="article-meta"><span>${encHTML(b.author)}</span><span>Updated ${new Date(b.updated || b.date).toLocaleDateString("en-GB",{year:"numeric",month:"long",day:"numeric"})}</span></div>
@@ -769,7 +778,7 @@ Message: ${f.msg.value || "-"}`);
         }
       });
       const keywordHtml = loc.keywords.map(k => `<li>${encHTML(k)}</li>`).join("");
-      const areaHtml = loc.areas.map(a => `<li><a href="../properties.html?loc=${enc(a)}">${encHTML(a)}</a></li>`).join("");
+      const areaHtml = loc.areas.map(a => `<li><a href="/properties/?loc=${enc(a)}">${encHTML(a)}</a></li>`).join("");
       const locImage = loc.image || (key === "abbottabad" ? IMAGE.commercial : key === "sultanpur" ? IMAGE.plot : IMAGE.house);
       locationPage.innerHTML = `
       <section class="location-hero">
@@ -795,7 +804,7 @@ Message: ${f.msg.value || "-"}`);
           <div class="section-head center reveal"><span class="eyebrow">Active Areas</span><h2>Where We Work in <em>${encHTML(loc.name)}</em></h2></div>
           <div class="location-grid">
             ${loc.areas.map((a, i) => `
-            <a class="area-tile reveal" href="/properties.html?loc=${enc(a)}">
+            <a class="area-tile reveal" href="/properties/?loc=${enc(a)}">
               <div class="area-tile-media"><img src="${locImage}" alt="${encHTML(a)} property" loading="lazy"><span class="num">0${i + 1}</span></div>
               <div class="area-tile-body">
                 <h3>${encHTML(a)}</h3>
@@ -834,7 +843,7 @@ Message: ${f.msg.value || "-"}`);
           <p>Send us your requirement on WhatsApp and we will shortlist suitable options for you.</p>
           <div class="sell-cta-actions">
             <button class="btn btn-gold" data-wa="Hello ${SITE.short}, I'm looking for property in ${loc.name}. Please help me find one.">${ICON.wa} Message on WhatsApp</button>
-            <a class="btn btn-outline-light" href="/contact.html">Contact Us</a>
+            <a class="btn btn-outline-light" href="/contact/">Contact Us</a>
           </div>
         </div>
       </section>`;

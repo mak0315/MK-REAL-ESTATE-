@@ -1,16 +1,15 @@
 /* ============================================================
    MK REAL ESTATE — SITE DATA
-   Edit contact details, commission and listings here.
-   All listings below are SAMPLE listings (marked sample: true).
-   Replace them with real, verified properties before launch.
+   Premium redesign · Forest green & warm ivory
    ============================================================ */
 
+/* Site-wide configuration */
 const SITE = {
   name: "MK Real Estate",
   short: "MK Real Estate",
   tagline: "Property Dealers",
   url: "https://mkrealestate.vercel.app",
-  logo: "https://mkrealestate.vercel.app/logo.png",
+  logo: "https://mkrealestate.vercel.app/logo.svg",
   phone: "+92 315 5881733",
   phoneLocal: "0315-5881733",
   phone2: "+92 313 5820606",
@@ -31,6 +30,7 @@ const SITE = {
   }
 };
 
+/* Owners */
 const OWNERS = [
   {
     key: "ayan",
@@ -54,8 +54,9 @@ const OWNERS = [
   }
 ];
 
+/* Image URLs */
 const IMAGE = {
-  hero: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1600&auto=format&fit=crop",
+  hero: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop",
   plot: "https://images.unsplash.com/photo-1529147688730-3e0d079e9c02?q=80&w=900&auto=format&fit=crop",
   house: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=900&auto=format&fit=crop",
   commercial: "https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&w=900&auto=format&fit=crop",
@@ -130,16 +131,22 @@ function calculatePricePerMarla(price, area, unit){
   return null;
 }
 
+/* ---------- Escaping ---------- */
+function enc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function encHTML(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
 /* LOCATIONS — dedicated local SEO landing pages */
 const LOCATIONS = [
   {
     key: "havelian",
-    url: "property-dealer-havelian/",
+    url: "locations/havelian/",
     name: "Havelian",
     image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop",
     h1: "Property Dealer in Havelian",
     title: "Property Dealer in Havelian | MK Real Estate | Houses & Plots for Sale",
-    description: "Looking for a property dealer in Havelian? MK Real Estate helps you buy and sell houses, residential plots, commercial property and land in Havelian, Pakistan. Contact us on WhatsApp.",
+    description: "Looking for a property dealer in Havelian? MK Real Estate helps you buy and sell houses, residential plots, commercial property and land across Havelian and nearby schemes. Contact us on WhatsApp for personalised options.",
     keywords: ["property dealer in Havelian", "real estate agent in Havelian", "houses for sale in Havelian", "plots for sale in Havelian", "land for sale in Havelian", "commercial property in Havelian", "real estate investment in Havelian", "property prices in Havelian", "best property dealers in Havelian", "buy property in Havelian Pakistan"],
     intro: "MK Real Estate is a trusted property dealer in Havelian, serving buyers, sellers and investors across the town and surrounding housing schemes. We deal in residential plots, houses, commercial property and agricultural land.",
     areas: ["Havelian", "Housing schemes Havelian", "Main Bazar Havelian"],
@@ -151,10 +158,10 @@ const LOCATIONS = [
   },
   {
     key: "sultanpur",
-    url: "real-estate-sultanpur/",
+    url: "locations/sultanpur/",
     name: "Sultanpur",
     image: "https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&w=1200&auto=format&fit=crop",
-    h1: "Real Estate in Sultanpur | Property Dealer Near Havelian",
+    h1: "Real Estate in Sultanpur",
     title: "Real Estate in Sultanpur | MK Real Estate | Plots & Houses for Sale",
     description: "Real estate in Sultanpur near Havelian. Explore plots, houses and commercial property for sale in Sultanpur with MK Real Estate. Local property experts in the Hazara region.",
     keywords: ["property dealer in Sultanpur Havelian", "real estate in Sultanpur", "plots for sale in Sultanpur", "houses for sale in Sultanpur", "land for sale in Sultanpur", "commercial property in Sultanpur", "property prices in Sultanpur", "investment opportunities in Sultanpur", "property for sale near Havelian"],
@@ -168,10 +175,10 @@ const LOCATIONS = [
   },
   {
     key: "abbottabad",
-    url: "property-dealer-abbottabad/",
+    url: "locations/abbottabad/",
     name: "Abbottabad",
     image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?q=80&w=1200&auto=format&fit=crop",
-    h1: "Property Dealer in Abbottabad | Real Estate Agents & Listings",
+    h1: "Property Dealer in Abbottabad",
     title: "Property Dealer in Abbottabad | MK Real Estate | Houses, Plots & Commercial",
     description: "Property dealer in Abbottabad. MK Real Estate offers houses, plots, commercial property and agricultural land for sale in Abbottabad. Contact our local real estate agents.",
     keywords: ["property dealer in Abbottabad", "real estate agents in Abbottabad", "houses for sale in Abbottabad", "plots for sale in Abbottabad", "commercial property in Abbottabad", "agricultural land for sale in Abbottabad", "property investment in Abbottabad", "best real estate agency in Abbottabad", "property prices in Abbottabad"],
@@ -185,10 +192,10 @@ const LOCATIONS = [
   },
   {
     key: "hazara",
-    url: "real-estate-hazara/",
+    url: "locations/hazara/",
     name: "Hazara Region",
     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-    h1: "Real Estate in Hazara Pakistan | Property Dealers & Land for Sale",
+    h1: "Real Estate in Hazara Pakistan",
     title: "Real Estate in Hazara | MK Real Estate | Property Dealers in Hazara",
     description: "Real estate in Hazara, Pakistan. MK Real Estate — property dealers in Hazara offering land, houses and plots for sale across the Hazara region including Haripur and Mansehra.",
     keywords: ["real estate in Hazara Pakistan", "property dealers in Hazara", "land for sale in Hazara", "investment property in Hazara", "houses for sale in Hazara region", "property dealers in Haripur", "real estate in Mansehra"],
@@ -202,10 +209,10 @@ const LOCATIONS = [
   },
   {
     key: "haripur",
-    url: "real-estate-haripur/",
+    url: "locations/haripur/",
     name: "Haripur",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop",
-    h1: "Real Estate in Haripur | Property Dealers & Land for Sale",
+    h1: "Real Estate in Haripur",
     title: "Real Estate in Haripur | MK Real Estate | Plots, Houses & Land",
     description: "Real estate in Haripur. MK Real Estate — property dealers offering plots, houses, commercial property and agricultural land for sale in Haripur, Hazara region.",
     keywords: ["property dealers in Haripur", "real estate in Haripur", "plots for sale in Haripur", "houses for sale in Haripur", "land for sale in Haripur", "commercial property Haripur", "property investment Haripur"],
@@ -219,10 +226,10 @@ const LOCATIONS = [
   },
   {
     key: "mansehra",
-    url: "real-estate-mansehra/",
+    url: "locations/mansehra/",
     name: "Mansehra",
     image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200&auto=format&fit=crop",
-    h1: "Real Estate in Mansehra | Property Dealers & Houses for Sale",
+    h1: "Real Estate in Mansehra",
     title: "Real Estate in Mansehra | MK Real Estate | Plots, Houses & Land",
     description: "Real estate in Mansehra. MK Real Estate — property dealers offering plots, houses, commercial property and agricultural land for sale in Mansehra, Hazara region, Pakistan.",
     keywords: ["real estate in Mansehra", "property dealers in Mansehra", "plots for sale in Mansehra", "houses for sale in Mansehra", "land for sale in Mansehra", "commercial property Mansehra", "property investment Mansehra"],
