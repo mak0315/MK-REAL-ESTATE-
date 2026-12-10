@@ -9,69 +9,82 @@
 <meta property="og:description" content="Contact MK Real Estate on WhatsApp or phone. Property inquiry form for Havelian, Sultanpur, Abbottabad and Hazara region.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mkrealestate.vercel.app/contact.html">
-<meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a127269329a?q=80&w=1200&auto=format&fit=crop">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact | MK Real Estate">
 <meta name="twitter:description" content="Contact MK Real Estate on WhatsApp or phone.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1507003211169-0a127269329a?q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop">
+<meta name="theme-color" content="#153D35">
 <link rel="canonical" href="https://mkrealestate.vercel.app/contact.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="contact">
 
 <section class="page-hero">
+  <div class="page-hero-media"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1600&auto=format&fit=crop" alt="Contemporary home entrance with clean architectural lines" loading="eager"></div>
   <div class="overlay"></div>
   <div class="wrap">
-    <span class="eyebrow">Contact Us</span>
+    <span class="eyebrow plain">Contact Us</span>
     <h1>Let's Talk <em>Property</em></h1>
-    <p>Fill the form and your inquiry opens in WhatsApp, ready to send. Or call us directly.</p>
+    <p>Fill the form and your inquiry opens in WhatsApp, ready to send. Or call the owners directly.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap contact-grid">
-    <form class="form-card" id="contactForm">
-      <div class="form-row">
-        <div class="field"><label>Your Name</label><input name="name" required placeholder="Full name"></div>
-        <div class="field"><label>Your Phone</label><input name="phone" type="tel" required placeholder="03XX-XXXXXXX"></div>
-      </div>
-      <div class="form-row">
-        <div class="field"><label>I want to</label>
-          <select name="intent"><option>Buy a property</option><option>Sell a property</option><option>Rent a property</option><option>Give property on rent</option><option>Invest</option></select></div>
-        <div class="field"><label>Location</label>
-          <select name="loc"><option value="">Select</option><option>Havelian</option><option>Sultanpur</option><option>Abbottabad</option><option>Hazara Region</option><option>Other</option></select></div>
-      </div>
-      <div class="field"><label>Budget / Expected Price</label><input name="budget" placeholder="e.g. 50 Lac"></div>
-      <div class="field"><label>Message</label><textarea name="msg" rows="4" placeholder="Tell us about the property or what you are looking for"></textarea></div>
-      <button class="btn btn-wa" type="submit">💬 Send on WhatsApp</button>
-    </form>
+  <div class="wrap contact-layout">
+    <div class="reveal">
+      <div class="section-head"><span class="eyebrow">Send an Inquiry</span><h2>Start a <em>Conversation</em></h2></div>
+      <form class="form-card" id="contactForm">
+        <div class="form-row">
+          <div class="field"><label for="cfName">Your Name</label><input id="cfName" name="name" required placeholder="Full name"></div>
+          <div class="field"><label for="cfPhone">Your Phone</label><input id="cfPhone" name="phone" type="tel" required placeholder="03XX-XXXXXXX"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="cfIntent">I want to</label>
+            <select id="cfIntent" name="intent"><option>Buy a property</option><option>Sell a property</option><option>Rent a property</option><option>Give property on rent</option><option>Invest</option></select></div>
+          <div class="field"><label for="cfLoc">Location</label>
+            <select id="cfLoc" name="loc"><option value="">Select</option><option>Havelian</option><option>Sultanpur</option><option>Abbottabad</option><option>Hazara Region</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="cfBudget">Budget / Expected Price</label><input id="cfBudget" name="budget" placeholder="e.g. 50 Lac"></div>
+        <div class="field"><label for="cfMsg">Message</label><textarea id="cfMsg" name="msg" rows="4" placeholder="Tell us about the property or what you are looking for"></textarea></div>
+        <button class="btn btn-wa" type="submit">Send on WhatsApp</button>
+        <p class="note">Your message is prepared in WhatsApp so you can review it before sending.</p>
+      </form>
+    </div>
 
-    <div style="display:grid;gap:20px;align-content:start">
-      <div class="card">
+    <div class="info-stack reveal">
+      <div class="info-card">
+        <div class="role">Co-Owner</div>
         <h3>Muhammad Ayan Khan</h3>
-        <p>Co-Owner · WhatsApp &amp; Call</p>
+        <p>WhatsApp and phone inquiries are handled directly by the owners.</p>
         <div class="contact-btns" data-owner-buttons="ayan"></div>
       </div>
-      <div class="card">
+      <div class="info-card">
+        <div class="role">Co-Owner</div>
         <h3>Haider Ali Shah</h3>
-        <p>Co-Owner · WhatsApp &amp; Call</p>
+        <p>Property dealing, site visits and negotiation across the Hazara region.</p>
         <div class="contact-btns" data-owner-buttons="haider"></div>
       </div>
-      <div class="card">
-        <h3>Our Commission</h3>
-        <p>2.5% from the selling party and 1.5% from the buying party, on the final deal value. Commission terms are agreed before any transaction.</p>
+      <div class="info-card">
+        <div class="role">Our Location</div>
+        <h3>Hazara Region</h3>
+        <p>Working across Havelian, Sultanpur, Abbottabad and surrounding areas in Khyber Pakhtunkhwa, Pakistan.</p>
+        <a href="properties.html" class="btn-link">Browse Properties <span aria-hidden="true">→</span></a>
       </div>
-      <div class="card">
+      <div class="info-card">
+        <div class="role">Sell With Us</div>
         <h3>List Your Property</h3>
-        <p>Have a plot, house, shop or land to sell in Havelian, Sultanpur or Abbottabad? Send us the details on WhatsApp and we'll list it for serious buyers.</p>
-        <button class="btn btn-wa" style="width:100%" data-wa="Hello MK Real Estate, I want to list my property for sale. Here are the details:">💬 List via WhatsApp</button>
+        <p>Have a plot, house, shop or land to sell in Havelian, Sultanpur or Abbottabad? Send us the details and we will list it for serious buyers.</p>
+        <button class="btn btn-gold btn-sm" data-wa="Hello MK Real Estate, I want to list my property for sale. Here are the details:">List via WhatsApp</button>
       </div>
     </div>
   </div>
 </section>
+
+<section class="section-grey"><div class="wrap" data-commission></div></section>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
